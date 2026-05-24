@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="eng">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order List | Sole & Style</title>
+
+    <!--BOOTSTRAP & FONTS-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!--GOOGLE FONTS-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400..900&family=Diplomata&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik+Doodle+Shadow&family=Sekuya&family=Unica+One&family=Yesteryear&display=swap" rel="stylesheet">
+ 
+    <!--CSS FOR ORDER PAGE-->
+    <style>
+        body { 
+            background-color: #fafafa; 
+            color: #1a202c; 
+            min-height: 100vh; 
+            display: flex; 
+            flex-direction: column; 
+        }
+
+        .wrapper { 
+            flex: 1;
+            font-family: "Cantata One", serif;
+            font-weight: 400;
+            font-style: normal;        
+        }
+
+        .navbar-custom { 
+            background-color: #871D1D; 
+            border-bottom: 1px solid #d1d5db; 
+        }
+
+        .table-container { 
+            background: white; 
+            border: 1px solid #d1d5db; 
+            border-radius: 4px; 
+            overflow: hidden; 
+        }
+
+        .table-custom th { 
+            text-transform: uppercase; 
+            font-size: 0.75rem; 
+            letter-spacing: 0.5px; 
+            color: #718096; 
+            background-color: #f7fafc; 
+            padding: 15px; 
+        }
+
+        .table-custom td { 
+            padding: 15px; 
+            font-size: 0.85rem; 
+            vertical-align: middle; 
+            border-bottom: 1px solid #edf2f7; 
+        }
+
+        .footer-custom { 
+            background-color: #8F2517 !important; 
+            color: #e2e8f0; 
+            flex-shrink: 0;
+        }
+
+        .footer-custom .text-white {
+            color: #ffffff !important;
+        }
+
+        .footer-custom .border-secondary {
+            border-color: rgba(255, 255, 255, 0.15) !important;
+        }
+
+        .brand-name {
+            font-family: "Cinzel Decorative", serif;
+            font-weight: 700;
+            font-style: normal;
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold" href="dashboard.html">
+                <i class="fa-solid fa-bag-shopping text-white me-2"></i><span class="brand-name">Sole & Style</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="fa-solid fa-chart-line me-1"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="produk.html"><i class="fa-solid fa-boxes-stacked me-1"></i> Product Catalog</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="order.html"><i class="fa-solid fa-receipt me-1"></i> Orders</a></li>
+                    <li class="nav-item"><a class="nav-link" href="staff.html"><i class="fa-solid fa-users-gear me-1"></i> Staff Management</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <span class="navbar-text text-white me-3 d-none d-lg-inline">
+                        <i class="fa-solid fa-circle-user text-info me-1"></i> Admin
+                    </span>
+                    <a href="index.html" class="btn btn-outline-danger btn-sm">Log Out</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!--ORDER CONTENT-->
+    <div class="container my-5 px-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold text-dark mb-0"><i class="fa-solid fa-receipt me-2 text-danger"></i>LOG ORDERS</h3>
+            <div class="badge bg-dark px-3 py-2" style="font-size: 0.9rem;">Today's Total: RM 1,465.70</div>
+        </div>
+
+        <div class="table-container shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-custom table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>No. Order</th>
+                            <th>Customer's Name</th>
+                            <th>Item</th>
+                            <th>Date</th>
+                            <th>Payment Status</th>
+                            <th class="text-end">Total Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-bold text-danger">#3102</td>
+                            <td>Ahmad Faiz</td>
+                            <td>Executive Leather Briefcase (Brown)</td>
+                            <td>22 May 2026</td>
+                            <td><span class="badge bg-success-subtle text-success py-1 px-2">Paid</span></td>
+                            <td class="text-end fw-semibold">RM 95.50</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-danger">#3101</td>
+                            <td>Siti Nurhaliza</td>
+                            <td>Minimalist Shoulder Bag (Black)</td>
+                            <td>22 May 2026</td>
+                            <td><span class="badge bg-warning-subtle text-warning py-1 px-2"><i class="fa-solid fa-clock me-1"></i>Pending</span></td>
+                            <td class="text-end fw-semibold">RM 185.00</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-danger">#3100</td>
+                            <td>Chong Wei</td>
+                            <td>Luxury Shoulder Bag (Gold)</td>
+                            <td>21 May 2026</td>
+                            <td><span class="badge bg-success-subtle text-success py-1 px-2">Paid</span></td>
+                            <td class="text-end fw-semibold">RM 299.00</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-danger">#3099</td>
+                            <td>Farah Diana</td>
+                            <td>Elegant Evening Clutch (Red)</td>
+                            <td>20 May 2026</td>
+                            <td><span class="badge bg-danger-subtle text-danger py-1 px-2">Refunded</span></td>
+                            <td class="text-end fw-semibold">RM 240.00</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-danger">#3098</td>
+                            <td>Ramasamy Kumar</td>
+                            <td>Polka Purse Bag (Blue)</td>
+                            <td>19 May 2026</td>
+                            <td><span class="badge bg-success-subtle text-success py-1 px-2">Paid</span></td>
+                            <td class="text-end fw-semibold">RM 120.00</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-danger">#3097</td>
+                            <td>Amirul Ashraf</td>
+                            <td>Executive Leather Briefcase (Black)</td>
+                            <td>19 May 2026</td>
+                            <td><span class="badge bg-success-subtle text-success py-1 px-2">Paid</span></td>
+                            <td class="text-end fw-semibold">RM 145.00</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-danger">#3096</td>
+                            <td>Nursyahirah</td>
+                            <td>Minimalist Shoulder Bag (Beige)</td>
+                            <td>18 May 2026</td>
+                            <td><span class="badge bg-success-subtle text-success py-1 px-2">Paid</span></td>
+                            <td class="text-end fw-semibold">RM 185.00</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-danger">#3095</td>
+                            <td>David Tan</td>
+                            <td>Elegant Evening Clutch (Silver)</td>
+                            <td>17 May 2026</td>
+                            <td><span class="badge bg-danger-subtle text-danger py-1 px-2">Cancelled</span></td>
+                            <td class="text-end fw-semibold">RM 76.20</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-danger">#3094</td>
+                            <td>Zulhelmi</td>
+                            <td>Luxury Shoulder Bag (Emerald Green)</td>
+                            <td>17 May 2026</td>
+                            <td><span class="badge bg-success-subtle text-success py-1 px-2">Paid</span></td>
+                            <td class="text-end fw-semibold">RM 120.00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="text-center text-lg-start footer-custom text-white-50 py-4">
+    <div class="container text-center text-md-start">
+        <div class="row mt-2">
+            <div class="col-md-4 mx-auto mb-3">
+                <h6 class="text-uppercase fw-bold text-white mb-2">
+                    <i class="fa-solid fa-bag-shopping me-2 text-warning"></i>Sole & Style
+                </h6>
+                <p class="small mb-0">
+                    Sole & Style is a leading e-commerce platform specializing in high-quality bags and accessories. Our mission is to empower individuals to express their unique style through our diverse collection of bags, catering to various tastes and preferences. With a focus on innovation and sustainability, we strive to create a positive impact on the fashion industry and the environment.
+                </p>
+            </div>
+
+            <div class="col-md-4 mx-auto mb-3 text-md-center">
+                <h6 class="text-uppercase fw-bold text-white mb-2">Main Menu</h6>
+                <div class="d-inline-block text-start">
+                    <p class="mb-1"><a href="dashboard.html" class="text-reset text-decoration-none small"><i class="fa-solid fa-angle-right me-1 small"></i> Dashboard</a></p>
+                    <p class="mb-1"><a href="produk.html" class="text-reset text-decoration-none small"><i class="fa-solid fa-angle-right me-1 small"></i> Product Catalog</a></p>
+                    <p class="mb-1"><a href="order.html" class="text-reset text-decoration-none small"><i class="fa-solid fa-angle-right me-1 small"></i> Orders</a></p>
+                    <p class="mb-1"><a href="staff.html" class="text-reset text-decoration-none small"><i class="fa-solid fa-angle-right me-1 small"></i> Staff Management</a></p>
+                    <p class="mb-1"><a href="aboutme.html" class="text-reset text-decoration-none small"><i class="fa-solid fa-angle-right me-1 small"></i> About Me</a></p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mx-auto mb-3 text-md-end">
+                <h6 class="text-uppercase fw-bold text-white mb-2">Course Information</h6>
+                <p class="small mb-1"><i class="fa-solid fa-code me-2"></i> IMS566 - Advanced Web Design</p>
+                <p class="small mb-1"><i class="fa-solid fa-graduation-cap me-2"></i> Faculty of Information Management</p>
+                <p class="small mb-0"><i class="fa-solid fa-calendar me-2"></i> Semester May 2026</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center p-3 border-top border-secondary mt-3 small text-white-50">
+        © 2026 Sole & Style. All Rights Reserved. <span class="text-white fw-semibold">Sole & Style Management System</span>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

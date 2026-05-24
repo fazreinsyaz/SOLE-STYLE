@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="eng">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Sole & Style</title>
+
+    <!--BOOTSTRAP & FONTS-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!--GOOGLE FONTS-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400..900&family=Diplomata&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik+Doodle+Shadow&family=Sekuya&family=Unica+One&family=Yesteryear&display=swap" rel="stylesheet">
+   
+<!--CSS FOR DASHBOARD-->    
+    <style>
+        body {
+            background-color: #fafafa; 
+            color: #1a202c;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .wrapper {
+            flex: 1;
+            font-family: "Cantata One", serif;
+            font-weight: 400;
+            font-style: normal;        
+        }
+        
+        .dashboard-grid {
+            background-color: #ffffff;
+            border: 1px solid #d1d5db;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .widget {
+            padding: 24px;
+            background-color: #ffffff;
+            height: 100%;
+            border-right: 1px solid #e5e7eb;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        
+        @media (min-width: 992px) {
+            .border-lg-none {
+                border-right: none;
+            }
+        }
+        
+        .chart-title {
+            color: #7B2117;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 8px;
+            font-family: "Unica One", sans-serif;
+        }
+
+        .chart-value {
+            font-size: 2.6rem;
+            font-weight: 400;
+            line-height: 1.1;
+            color: #000000;
+        }
+
+        .chart-sub {
+            color: #718096;
+            font-size: 0.8rem;
+            margin-top: 4px;
+        }
+        
+        .list-item-custom {
+            border-bottom: 1px solid #edf2f7;
+            padding: 6px 0;
+            font-size: 0.85rem;
+            color: #2d3748;
+        }
+
+        .list-item-custom:last-child {
+            border-bottom: none;
+        }
+        
+        .table-custom {
+            font-size: 0.8rem;
+        }
+
+        .table-custom th {
+            color: #718096;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            border-bottom: 2px solid #edf2f7;
+        }
+
+        .table-custom td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #edf2f7;
+        }
+       
+        nav.navbar-custom {
+            background-color: #871D1D;
+            border-bottom: 1px solid #d1d5db;
+        }
+
+        .title-dash {
+            font-family: "Cinzel", serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;            
+            letter-spacing: 0.5px;
+            color:#6B0000;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        #carouselExampleIndicators {
+            width: 100%; 
+            margin-bottom: 30px;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 60vh; 
+            object-fit: cover;
+        }
+
+        @media (max-width: 768px) {
+            .carousel-item img {
+                height: 35vh;
+            }
+            .title-dash {
+                font-size: 1.8rem;
+            }
+        }
+
+        .brand-name {
+            font-family: "Cinzel Decorative", serif;
+            font-weight: 700;
+            font-style: normal;
+        }
+
+        .title-pro {
+            font-family: "Cinzel Decorative", serif;
+            font-weight: 700;
+            font-size: 2.5rem;
+            letter-spacing: 0.5px;
+            color:#6B0000 !important;
+        }
+
+        .footer-custom { 
+            background-color: #8F2517 !important; 
+            color: #e2e8f0; 
+            flex-shrink: 0;
+        }
+
+        .footer-custom .text-white {
+            color: #ffffff !important;
+        }
+
+        .footer-custom .border-secondary {
+            border-color: rgba(255, 255, 255, 0.15) !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold" href="dashboard.html">
+                <i class="fa-solid fa-bag-shopping text-white me-2"></i><span class="brand-name">Sole & Style</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link active" href="dashboard.html"><i class="fa-solid fa-chart-line me-1"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="produk.html"><i class="fa-solid fa-boxes-stacked me-1"></i>Product Catalog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="order.html"><i class="fa-solid fa-receipt me-1"></i> Orders</a></li>
+                    <li class="nav-item"><a class="nav-link" href="staf.html"><i class="fa-solid fa-users-gear me-1"></i> Staff Management</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <span class="navbar-text text-white me-3 d-none d-lg-inline">
+                        <i class="fa-solid fa-circle-user text-info me-1"></i> Admin
+                    </span>
+                    <a href="index.html" class="btn btn-outline-danger btn-sm">Log Out</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container px-4 my-4">
+        
+        <div class="text-center">
+            <div class="title-dash">
+                <h2 class="fw-bold mb-0" style="color: #6B0000 !important;">E-COMMERCE OVERVIEW</h2>
+            </div>
+        </div>
+        
+        <!-- CAROUSEL -->
+        <div id="carouselExampleIndicators" class="carousel slide shadow-sm rounded overflow-hidden" data-bs-ride="carousel">
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+
+            <div class="carousel-inner">
+                <div class="carousel-item active">
+                    <img src="images/bag4.webp" class="d-block w-100" alt="Model 1" onerror="this.src='https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200';">
+                </div>
+                <div class="carousel-item">
+                    <img src="images/bag7.avif" class="d-block w-100" alt="Model 2" onerror="this.src='https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=1200';">
+                </div>
+                <div class="carousel-item">
+                    <img src="images/bag2.webp" class="d-block w-100" alt="Model 3" onerror="this.src='https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1200';">
+                </div>
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleIndicators" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div> 
+        
+        <!-- DASHBOARD CONTENT -->
+        <div class="dashboard-grid shadow-sm">
+            
+            <div class="row g-0">
+                <div class="col-lg-3 col-md-6">
+                    <div class="widget">
+                        <div class="chart-title">Conversions</div>
+                        <div class="chart-value">229</div>
+                        <div class="chart-sub mb-3">past 7 days</div>
+                        <div style="height: 80px;">
+                            <canvas id="sparkline1"></canvas>
+                        </div>
+                        <div class="mt-4">
+                            <div class="chart-title" style="font-size:0.7rem; color:#a0aec0;">by medium</div>
+                            <div class="d-flex justify-content-between list-item-custom"><span>organic</span><span class="fw-bold">97</span></div>
+                            <div class="d-flex justify-content-between list-item-custom"><span>cpc</span><span class="fw-bold">49</span></div>
+                            <div class="d-flex justify-content-between list-item-custom"><span>(none)</span><span class="fw-bold">49</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="widget">
+                        <div class="chart-title">Conversion Rate</div>
+                        <div class="chart-value text-warning" style="color: #dd6b20 !important;">0.9%</div>
+                        <div class="chart-sub mb-3">7 day average <i class="fa-solid fa-circle-exclamation text-danger ms-1" style="font-size: 0.75rem;"></i></div>
+                        <div style="height: 80px;">
+                            <canvas id="sparkline2"></canvas>
+                        </div>
+                        <div class="mt-4">
+                            <div class="chart-title" style="font-size:0.7rem; color:#a0aec0;">by medium</div>
+                            <div class="d-flex justify-content-between list-item-custom"><span>cpc</span><span class="fw-bold">6.0%</span></div>
+                            <div class="d-flex justify-content-between list-item-custom"><span>p_social</span><span class="fw-bold">3.7%</span></div>
+                            <div class="d-flex justify-content-between list-item-custom"><span>referral</span><span class="fw-bold">3.1%</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="widget">
+                        <div class="chart-title">Sessions</div>
+                        <div class="chart-value">26.9K</div>
+                        <div class="chart-sub mb-3">past 7 days</div>
+                        <div style="height: 80px;">
+                            <canvas id="sparkline3"></canvas>
+                        </div>
+                        <div class="mt-4">
+                            <div class="chart-title" style="font-size:0.7rem; color:#a0aec0;">by medium</div>
+                            <div class="d-flex justify-content-between list-item-custom"><span>organic</span><span class="fw-bold">17.3K</span></div>
+                            <div class="d-flex justify-content-between list-item-custom"><span>(none)</span><span class="fw-bold">6,603</span></div>
+                            <div class="d-flex justify-content-between list-item-custom"><span>cpc</span><span class="fw-bold">1,333</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 border-lg-none">
+                    <div class="d-flex flex-column h-100">
+                        <div class="widget" style="border-right:none; height: 50%;">
+                            <div class="chart-title">Stickiness - 7 day</div>
+                            <div class="row mt-2">
+                                <div class="col-6 border-end">
+                                    <span class="fs-4 fw-bold text-dark d-block">80.3%</span><span class="text-muted small">New users</span>
+                                </div>
+                                <div class="col-6 ps-3">
+                                    <span class="fs-4 fw-bold text-dark d-block">1.14</span><span class="text-muted small">Sessions/user</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="widget" style="border-right:none; border-bottom:none; height: 50%;">
+                            <div class="chart-title">Engagement - 7 day</div>
+                            <div class="row mt-2">
+                                <div class="col-6 border-end">
+                                    <span class="fs-4 fw-bold text-dark d-block">59s</span><span class="text-muted small">Avg duration</span>
+                                </div>
+                                <div class="col-6 ps-3">
+                                    <span class="fs-4 fw-bold text-dark d-block">1.47</span><span class="text-muted small">Pages/session</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div> 
+            
+            <div class="row g-0">
+                <div class="col-lg-5 col-md-12">
+                    <div class="widget">
+                        <div class="chart-title"><i class="fa-solid fa-circle text-warning me-1" style="font-size:0.6rem;"></i> Unfulfilled orders - today</div>
+                        <div class="table-responsive mt-2">
+                            <table class="table table-custom table-hover align-middle mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Order number</th>
+                                        <th>Payment status</th>
+                                        <th class="text-end">Total price</th>
+                                        <th class="text-center">Tags</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="fw-bold">#3102</td>
+                                        <td><span class="badge bg-success-subtle text-success rounded-0 px-2 py-1">Paid</span></td>
+                                        <td class="text-end fw-semibold">RM 95.50</td>
+                                        <td class="text-center"><span class="badge bg-light text-secondary border rounded-0">Kasut</span></td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="fw-bold">#3101</td>
+                                        <td><span class="badge bg-warning-subtle text-warning rounded-0 px-2 py-1">Pending</span></td>
+                                        <td class="text-end fw-semibold">RM 185.00</td>
+                                        <td class="text-center"><span class="badge bg-light text-secondary border rounded-0">Beg</span></td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="fw-bold">#3100</td>
+                                        <td><span class="badge bg-success-subtle text-success rounded-0 px-2 py-1">Paid</span></td>
+                                        <td class="text-end fw-semibold">RM 299.00</td>
+                                        <td class="text-center"><span class="badge bg-light text-secondary border rounded-0">Beg</span></td>
+                                    </tr>
+
+                                    <tr>
+                                        <td class="fw-bold">#3099</td>
+                                        <td><span class="badge bg-danger-subtle text-danger rounded-0 px-2 py-1">Refunded</span></td>
+                                        <td class="text-end fw-semibold">RM 240.00</td>
+                                        <td class="text-center"><span class="badge bg-light text-secondary border rounded-0">Beg</span></td>
+                                    </tr>
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="widget">
+                        <div class="chart-title">Cancellations</div>
+                        <div class="chart-value text-danger" style="color:#e53e3e !important;">15</div>
+                        <div class="chart-sub mb-3"><i class="fa-solid fa-arrow-trend-up"></i> 67% vs last week</div>
+                        <div class="mt-2">
+                            <div class="chart-title" style="font-size:0.7rem; color:#a0aec0;">Reason</div>
+                            <div style="position: relative; height: 110px;">
+                                <canvas id="cancelReasonChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 border-lg-none">
+                    <div class="widget" style="border-right: none;">
+                        <div class="chart-title">Discount code: SOLESTYLE - this week</div>
+                        <div class="chart-value">RM 2,480</div>
+                        <div class="chart-sub mb-3">Total generated sales</div>
+                        <div style="position: relative; height: 130px;">
+                            <canvas id="discountAreaChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div> 
+            
+            <div class="row g-0">
+                <div class="col-lg-5 col-md-12">
+                    <div class="widget" style="border-bottom: none;">
+                        <div class="chart-title"><i class="fa-solid fa-fire text-danger me-1"></i> Best Selling (Unit)</div>
+                        <div style="position: relative; height: 150px;">
+                            <canvas id="topItemsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6">
+                    <div class="widget" style="border-bottom: none;">
+                        <div class="chart-title"><i class="fa-solid fa-venus-mars text-primary me-1"></i>User Gender</div>
+                        <div style="position: relative; height: 120px;">
+                            <canvas id="genderChart"></canvas>
+                        </div>
+                        <div class="d-flex justify-content-between small text-muted mt-2" style="font-size:0.75rem;">
+                            <span>Female: 65%</span>
+                            <span>Male: 35%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6 border-lg-none">
+                    <div class="widget" style="border-bottom: none; border-right: none;">
+                        <div class="chart-title"><i class="fa-solid fa-map-location-dot text-success me-1"></i> Purchase by State</div>
+                        <div style="position: relative; height: 140px;">
+                            <canvas id="stateChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div> 
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="text-center text-lg-start footer-custom text-white-50 py-4">
+    <div class="container text-center text-md-start">
+        <div class="row mt-2">
+            <div class="col-md-4 mx-auto mb-3">
+                <h6 class="text-uppercase fw-bold text-white mb-2">
+                    <i class="fa-solid fa-bag-shopping me-2 text-warning"></i>Sole & Style
+                </h6>
+                <p class="small mb-0">
+                    Sole & Style is a leading e-commerce platform specializing in high-quality bags and accessories. Our mission is to empower individuals to express their unique style through our diverse collection of bags, catering to various tastes and preferences. With a focus on innovation and sustainability, we strive to create a positive impact on the fashion industry and the environment. 
+                </p>
+            </div>
+
+            <div class="col-md-4 mx-auto mb-3 text-md-center">
+                <h6 class="text-uppercase fw-bold text-white mb-2">Main Menu</h6>
+                <div class="d-inline-block text-start">
+                    <p class="mb-1"><a href="dashboard.html" class="text-reset text-decoration-none small"><i class="fa-solid fa-angle-right me-1 small"></i> Dashboard</a></p>
+                    <p class="mb-1"><a href="produk.html" class="text-reset text-decoration-none small"><i class="fa-solid fa-angle-right me-1 small"></i> Product Catalog</a></p>
+                    <p class="mb-1"><a href="order.html" class="text-reset text-decoration-none small"><i class="fa-solid fa-angle-right me-1 small"></i> Orders</a></p>
+                    <p class="mb-1"><a href="staff.html" class="text-reset text-decoration-none small"><i class="fa-solid fa-angle-right me-1 small"></i> Staff Management</a></p>
+                    <p class="mb-1"><a href="aboutme.html" class="text-reset text-decoration-none small"><i class="fa-solid fa-angle-right me-1 small"></i> About Me</a></p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mx-auto mb-3 text-md-end">
+                <h6 class="text-uppercase fw-bold text-white mb-2">Course Information</h6>
+                <p class="small mb-1"><i class="fa-solid fa-code me-2"></i> IMS566 - Advanced Web Design</p>
+                <p class="small mb-1"><i class="fa-solid fa-graduation-cap me-2"></i> Faculty of Information Management</p>
+                <p class="small mb-0"><i class="fa-solid fa-calendar me-2"></i> Semester May 2026</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center p-3 border-top border-secondary mt-3 small text-white-50">
+        © 2026 Sole & Style. All Rights Reserved. <span class="text-white fw-semibold">Sole & Style Management System</span>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- CHARTS DATA -->
+<script>
+    const sparklineOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: { 
+            x: { display: true, grid: { display: false }, ticks: { font: { size: 9 } } }, 
+            y: { display: true, grid: { color: '#f0f0f0' }, ticks: { display: false } } 
+        }
+    };
+
+    new Chart(document.getElementById('sparkline1').getContext('2d'), {
+        type: 'line',
+        data: {
+            labels: ['14 Nov', '21 Nov', '28 Nov', '5 Dis'],
+            datasets: [
+                { data: [90, 120, 40, 60], borderColor: '#3182ce', tension: 0.4, borderWidth: 2, pointRadius: 0, fill: true, backgroundColor: 'rgba(49, 130, 206, 0.1)' },
+                { data: [110, 80, 100, 120], borderColor: '#dd6b20', tension: 0.4, borderWidth: 1, pointRadius: 0, fill: true, backgroundColor: 'rgba(221, 107, 32, 0.03)' }
+            ]
+        },
+        options: sparklineOptions
+    });
+
+    new Chart(document.getElementById('sparkline2').getContext('2d'), {
+        type: 'line',
+        data: {
+            labels: ['14 Nov', '21 Nov', '28 Nov', '5 Dis'],
+            datasets: [{ data: [2.5, 1.2, 0.8, 0.9], borderColor: '#dd6b20', tension: 0.4, borderWidth: 2, pointRadius: 0, fill: true, backgroundColor: 'rgba(221, 107, 32, 0.1)' }]
+        },
+        options: sparklineOptions
+    });
+
+    new Chart(document.getElementById('sparkline3').getContext('2d'), {
+        type: 'line',
+        data: {
+            labels: ['14 Nov', '21 Nov', '28 Nov', '5 Dis'],
+            datasets: [{ data: [5000, 4500, 5200, 4800], borderColor: '#8A392B', tension: 0.4, borderWidth: 2, pointRadius: 0, fill: true, backgroundColor: 'rgba(56, 161, 105, 0.1)' }]
+        },
+        options: sparklineOptions
+    });
+
+    new Chart(document.getElementById('cancelReasonChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+            labels: ['Customer', 'Declined', 'Fraud', 'Inventory'],
+            datasets: [{ data: [9, 3, 2, 1], backgroundColor: '#6B0000', borderRadius: 2, barThickness: 12 }]
+        },
+        options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { x: { display: false }, y: { grid: { display: false }, ticks: { font: { size: 10 } } } }
+        }
+    });
+
+    new Chart(document.getElementById('discountAreaChart').getContext('2d'), {
+        type: 'line',
+        data: {
+            labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            datasets: [{
+                data: [210, 340, 510, 490, 620, 850, 2480],
+                borderColor: '#3182ce',
+                borderWidth: 2,
+                pointBackgroundColor: '#3182ce',
+                fill: true,
+                backgroundColor: 'rgba(49, 130, 206, 0.12)',
+                tension: 0.3
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { x: { grid: { display: false }, ticks: { font: { size: 10 } } }, y: { grid: { color: '#f7fafc' }, ticks: { font: { size: 9 } } } }
+        }
+    });
+
+    new Chart(document.getElementById('topItemsChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+            labels: [
+                'Executive Leather Briefcase', 
+                'Minimalist Shoulder Bag', 
+                'Luxury Shoulder Bag', 
+                'Elegant Evening Clutch', 
+                'Polka Purse Bag'
+            ],
+            datasets: [{ 
+                data: [145, 120, 98, 76, 54], 
+                backgroundColor: ['#871D1D', '#3182ce', '#dd6b20', '#38a169', '#6f42c1'], 
+                borderRadius: 3, 
+                barThickness: 12 
+            }]
+        },
+        options: {
+            indexAxis: 'y', 
+            responsive: true, 
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { 
+                x: { grid: { color: '#f0f0f0' }, ticks: { font: { size: 9 } } }, 
+                y: { grid: { display: false }, ticks: { font: { size: 9 } } } 
+            }
+        }
+    });
+
+    new Chart(document.getElementById('genderChart').getContext('2d'), {
+        type: 'doughnut',
+        data: { labels: ['Wanita', 'Lelaki'], datasets: [{ data: [65, 35], backgroundColor: ['#e53e3e', '#3182ce'], borderWidth: 1 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, cutout: '75%' }
+    });
+
+    new Chart(document.getElementById('stateChart').getContext('2d'), {
+        type: 'polarArea',
+        data: {
+            labels: ['Selangor', 'KL', 'Johor', 'Penang', 'Sabah/Sarawak'],
+            datasets: [{ data: [85, 70, 55, 40, 30], backgroundColor: ['rgba(135, 29, 29, 0.75)', 'rgba(49, 130, 206, 0.75)', 'rgba(221, 107, 32, 0.75)', 'rgba(56, 161, 105, 0.75)', 'rgba(111, 66, 193, 0.75)'] }]
+        },
+        options: {
+            responsive: true, maintainAspectRatio: false,
+            plugins: { legend: { position: 'right', labels: { boxWidth: 10, font: { size: 9 } } } },
+            scales: { r: { ticks: { display: false }, grid: { color: '#f0f0f0' } } }
+        }
+    });
+</script>
+</body>
+</html>

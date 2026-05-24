@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="eng">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff List | Sole & Style</title>
+
+    <!--BOOTSTRAP & FONTS-->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!--GOOGLE FONTS-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400..900&family=Diplomata&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik+Doodle+Shadow&family=Sekuya&family=Unica+One&family=Yesteryear&display=swap" rel="stylesheet">
+    
+    <!--CSS FOR STAFF PAGE-->
+    <style>
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body { 
+            background-color: #fafafa; 
+            color: #1a202c; 
+            display: flex; 
+            flex-direction: column; 
+        }
+
+        .content-wrapper {
+            flex: 1 0 auto;
+            font-family: "Cantata One", serif;
+            font-weight: 400;
+            font-style: normal;        
+        }
+
+        .navbar-custom { 
+            background-color: #871D1D; 
+            border-bottom: 1px solid #d1d5db; 
+        }
+
+        .brand-name {
+            font-family: "Cinzel Decorative", serif;
+            font-weight: 700;
+            font-style: normal;
+        }
+
+        .table-container {
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .table-custom th {
+            background-color: #f8f9fa;
+            color: #4a5568;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            padding: 15px;
+        }
+
+        .table-custom td {
+            padding: 15px;
+            vertical-align: middle;
+            font-size: 0.9rem;
+        }
+
+        .footer-custom { 
+            background-color: #8F2517 !important; 
+            color: #e2e8f0; 
+            flex-shrink: 0;
+        }
+
+        .footer-custom .text-white {
+            color: #ffffff !important;
+        }
+
+        .footer-custom .border-secondary {
+            border-color: rgba(255, 255, 255, 0.15) !important;
+        }
+    </style>
+</head>
+<body>
+
+<div class="content-wrapper">
+    
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand fw-bold" href="dashboard.html">
+                <i class="fa-solid fa-bag-shopping text-white me-2"></i><span class="brand-name">Sole & Style</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="fa-solid fa-chart-line me-1"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="produk.html"><i class="fa-solid fa-boxes-stacked me-1"></i>Product Catalog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="order.html"><i class="fa-solid fa-receipt me-1"></i> Orders</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="staff.html"><i class="fa-solid fa-users-gear me-1"></i> Staff Management</a></li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <span class="navbar-text text-white me-3 d-none d-lg-inline">
+                        <i class="fa-solid fa-circle-user text-info me-1"></i> Admin
+                    </span>
+                    <a href="index.html" class="btn btn-outline-danger btn-sm">Log Out</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!--STAFF CONTENT-->
+    <div class="container my-5 px-4">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h3 class="fw-bold text-dark mb-0"><i class="fa-solid fa-users-gear me-2 text-danger"></i>STAFF DIRECTORY & ACCESS CONTROL</h3>        
+        </div>
+
+        <div class="table-container shadow-sm">
+            <div class="table-responsive">
+                <table class="table table-custom table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>ID Staf</th>
+                            <th>Nama Pekerja</th>
+                            <th>Peranan (Role)</th>
+                            <th>Emel Rasmi</th>
+                            <th>Status Akses</th>
+                            <th>Log Masuk Terakhir</th>
+                        </tr>
+                    </thead>
+<tbody>
+    <tr>
+        <td class="fw-bold text-secondary">STF-001</td>
+        <td class="fw-semibold text-dark">Nurul Sakinah</td>
+        <td><span class="badge bg-dark">Super Admin</span></td>
+        <td>sakinah@solestyle.com</td>
+        <td><span class="badge bg-success-subtle text-success py-1 px-2"><i class="fa-solid fa-circle text-xs me-1"></i>Active</span></td>
+        <td class="text-muted small">Hari Ini, 10:15 AM</td>
+    </tr>
+    
+    <tr>
+        <td class="fw-bold text-secondary">STF-002</td>
+        <td class="fw-semibold text-dark">Khairul Amri</td>
+        <td><span class="badge bg-secondary">Order Manager</span></td>
+        <td>khairul.a@solestyle.com</td>
+        <td><span class="badge bg-success-subtle text-success py-1 px-2"><i class="fa-solid fa-circle text-xs me-1"></i>Active</span></td>
+        <td class="text-muted small">Semalam, 04:30 PM</td>
+    </tr>
+    
+    <tr>
+        <td class="fw-bold text-secondary">STF-003</td>
+        <td class="fw-semibold text-dark">Arif Perkasa</td>
+        <td><span class="badge bg-secondary">Inventory Clerk</span></td>
+        <td>arif.p@solestyle.com</td>
+        <td><span class="badge bg-warning-subtle text-warning py-1 px-2"><i class="fa-solid fa-plane-departure text-xs me-1"></i>On Leave</span></td>
+        <td class="text-muted small">21 May 2026</td>
+    </tr>
+    
+    <tr>
+        <td class="fw-bold text-secondary">STF-004</td>
+        <td class="fw-semibold text-dark">Siti Aminah</td>
+        <td><span class="badge bg-secondary">Customer Support</span></td>
+        <td>aminah.s@solestyle.com</td>
+        <td><span class="badge bg-danger-subtle text-danger py-1 px-2"><i class="fa-solid fa-user-slash text-xs me-1"></i>Suspended</span></td>
+        <td class="text-muted small">15 May 2026</td>
+    </tr>
+
+    <tr>
+        <td class="fw-bold text-secondary">STF-005</td>
+        <td class="fw-semibold text-dark">Muhammad Danial</td>
+        <td><span class="badge bg-secondary">Marketing Lead</span></td>
+        <td>danial.m@solestyle.com</td>
+        <td><span class="badge bg-success-subtle text-success py-1 px-2"><i class="fa-solid fa-circle text-xs me-1"></i>Active</span></td>
+        <td class="text-muted small">Hari Ini, 09:02 AM</td>
+    </tr>
+
+    <tr>
+        <td class="fw-bold text-secondary">STF-006</td>
+        <td class="fw-semibold text-dark">Farah Aliyah</td>
+        <td><span class="badge bg-secondary">Content Creator</span></td>
+        <td>farah.a@solestyle.com</td>
+        <td><span class="badge bg-success-subtle text-success py-1 px-2"><i class="fa-solid fa-circle text-xs me-1"></i>Active</span></td>
+        <td class="text-muted small">Hari Ini, 11:45 AM</td>
+    </tr>
+
+    <tr>
+        <td class="fw-bold text-secondary">STF-007</td>
+        <td class="fw-semibold text-dark">Chong Wei Liang</td>
+        <td><span class="badge bg-secondary">Order Manager</span></td>
+        <td>chong.wl@solestyle.com</td>
+        <td><span class="badge bg-success-subtle text-success py-1 px-2"><i class="fa-solid fa-circle text-xs me-1"></i>Active</span></td>
+        <td class="text-muted small">Hari Ini, 08:30 AM</td>
+    </tr>
+
+    <tr>
+        <td class="fw-bold text-secondary">STF-008</td>
+        <td class="fw-semibold text-dark">Ahmad Syazwan</td>
+        <td><span class="badge bg-secondary">Inventory Clerk</span></td>
+        <td>syazwan.a@solestyle.com</td>
+        <td><span class="badge bg-success-subtle text-success py-1 px-2"><i class="fa-solid fa-circle text-xs me-1"></i>Active</span></td>
+        <td class="text-muted small">Semalam, 06:12 PM</td>
+    </tr>
+
+    <tr>
+        <td class="fw-bold text-secondary">STF-009</td>
+        <td class="fw-semibold text-dark">Nisha Rajan</td>
+        <td><span class="badge bg-secondary">Quality Controller</span></td>
+        <td>nisha.r@solestyle.com</td>
+        <td><span class="badge bg-success-subtle text-success py-1 px-2"><i class="fa-solid fa-circle text-xs me-1"></i>Active</span></td>
+        <td class="text-muted small">Hari Ini, 10:00 AM</td>
+    </tr>
+
+    <tr>
+        <td class="fw-bold text-secondary">STF-010</td>
+        <td class="fw-semibold text-dark">Siti Nurhaliza</td>
+        <td><span class="badge bg-secondary">Customer Support</span></td>
+        <td>ct.nur@solestyle.com</td>
+        <td><span class="badge bg-success-subtle text-success py-1 px-2"><i class="fa-solid fa-circle text-xs me-1"></i>Active</span></td>
+        <td class="text-muted small">Hari Ini, 02:15 PM</td>
+    </tr>
+
+    <tr>
+        <td class="fw-bold text-secondary">STF-011</td>
+        <td class="fw-semibold text-dark">Kamal Adli</td>
+        <td><span class="badge bg-secondary">Logistics Admin</span></td>
+        <td>kamal.a@solestyle.com</td>
+        <td><span class="badge bg-warning-subtle text-warning py-1 px-2"><i class="fa-solid fa-plane-departure text-xs me-1"></i>On Leave</span></td>
+        <td class="text-muted small">18 May 2026</td>
+    </tr>
+
+    <tr>
+        <td class="fw-bold text-secondary">STF-012</td>
+        <td class="fw-semibold text-dark">Tan Mei Ling</td>
+        <td><span class="badge bg-secondary">Finance Executive</span></td>
+        <td>meiling.t@solestyle.com</td>
+        <td><span class="badge bg-success-subtle text-success py-1 px-2"><i class="fa-solid fa-circle text-xs me-1"></i>Active</span></td>
+        <td class="text-muted small">Hari Ini, 09:30 AM</td>
+    </tr>
+
+    <tr>
+        <td class="fw-bold text-secondary">STF-013</td>
+        <td class="fw-semibold text-dark">Puteri Balqis</td>
+        <td><span class="badge bg-secondary">HR Generalist</span></td>
+        <td>balqis.p@solestyle.com</td>
+        <td><span class="badge bg-success-subtle text-success py-1 px-2"><i class="fa-solid fa-circle text-xs me-1"></i>Active</span></td>
+        <td class="text-muted small">22 May 2026</td>
+    </tr>
+
+    <tr>
+        <td class="fw-bold text-secondary">STF-014</td>
+        <td class="fw-semibold text-dark">Zulfikar Helmi</td>
+        <td><span class="badge bg-secondary">Customer Support</span></td>
+        <td>zulfikar.h@solestyle.com</td>
+        <td><span class="badge bg-danger-subtle text-danger py-1 px-2"><i class="fa-solid fa-user-slash text-xs me-1"></i>Suspended</span></td>
+        <td class="text-muted small">10 May 2026</td>
+    </tr>
+
+    <tr>
+        <td class="fw-bold text-secondary">STF-015</td>
+        <td class="fw-semibold text-dark">Syed Asyraf</td>
+        <td><span class="badge bg-secondary">IT Support</span></td>
+        <td>asyraf.s@solestyle.com</td>
+        <td><span class="badge bg-success-subtle text-success py-1 px-2"><i class="fa-solid fa-circle text-xs me-1"></i>Active</span></td>
+        <td class="text-muted small">Hari Ini, 04:00 PM</td>
+    </tr>
+</tbody>                
+</table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="text-center text-lg-start footer-custom text-white-50 py-4">
+    <div class="container text-center text-md-start">
+        <div class="row mt-2">
+            <div class="col-md-4 mx-auto mb-3">
+                <h6 class="text-uppercase fw-bold text-white mb-2">
+                    <i class="fa-solid fa-bag-shopping me-2 text-warning"></i>Sole & Style
+                </h6>
+                <p class="small mb-0">
+                    Sole & Style is a leading e-commerce platform specializing in high-quality bags and accessories. Our mission is to empower individuals to express their unique style through our diverse collection of bags, catering to various tastes and preferences. With a focus on innovation and sustainability, we strive to create a positive impact on the fashion industry and the environment.
+                </p>
+            </div>
+
+            <div class="col-md-4 mx-auto mb-3 text-md-center">
+                <h6 class="text-uppercase fw-bold text-white mb-2">Main Menu</h6>
+                <div class="d-inline-block text-start">
+                    <p class="mb-1"><a href="dashboard.html" class="text-reset text-decoration-none small"><i class="fa-solid fa-angle-right me-1 small"></i> Dashboard</a></p>
+                    <p class="mb-1"><a href="produk.html" class="text-reset text-decoration-none small"><i class="fa-solid fa-angle-right me-1 small"></i> Product Catalog</a></p>
+                    <p class="mb-1"><a href="order.html" class="text-reset text-decoration-none small"><i class="fa-solid fa-angle-right me-1 small"></i> Orders</a></p>
+                    <p class="mb-1"><a href="staff.html" class="text-reset text-decoration-none small"><i class="fa-solid fa-angle-right me-1 small"></i> Staff Management</a></p>
+                    <p class="mb-1"><a href="aboutme.html" class="text-reset text-decoration-none small"><i class="fa-solid fa-angle-right me-1 small"></i> About Me</a></p>
+
+                </div>
+            </div>
+
+            <div class="col-md-4 mx-auto mb-3 text-md-end">
+                <h6 class="text-uppercase fw-bold text-white mb-2">Course Information</h6>
+                <p class="small mb-1"><i class="fa-solid fa-code me-2"></i> IMS566 - Advanced Web Design</p>
+                <p class="small mb-1"><i class="fa-solid fa-graduation-cap me-2"></i> Faculty of Information Management</p>
+                <p class="small mb-0"><i class="fa-solid fa-calendar me-2"></i> Semester May 2026</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center p-3 border-top border-secondary mt-3 small text-white-50">
+        © 2026 Sole & Style. All Rights Reserved. <span class="text-white fw-semibold">Sole & Style Management System</span>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
